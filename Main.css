@@ -27,9 +27,11 @@ h3 a:hover .arrow-icon {
   --text-xtra-muted: hsl(0, 0%, 50%);
   --border: hsl(0, 0%, 15%);
   --gradient: linear-gradient(0deg, var(--bg), var(--bg-light));
-  --gradient-transparent: linear-gradient(0deg,
-      var(--bg-transparent),
-      var(--bg-light-transparent));
+  --gradient-transparent: linear-gradient(
+    0deg,
+    var(--bg-transparent),
+    var(--bg-light-transparent)
+  );
   --highlight: hsl(0, 0%, 25%);
   --shadow: 0px 2px 2px hsla(0, 0%, 0%, 0.7), 0px 4px 4px hsla(0, 0%, 0%, 0.15);
   --color-accent-gold: #45ac5b;
@@ -47,12 +49,16 @@ h3 a:hover .arrow-icon {
   --color-light-mode-accent: #ba53a3;
   --color-light-mode-accent-light: #d95fbe;
   --border-light-mode: hsl(0, 0%, 80%);
-  --gradient-light-mode: linear-gradient(0deg,
-      var(--bg-light-mode),
-      var(--bg-light-mode-dark));
-  --gradient-light-mode-transparent: linear-gradient(0deg,
-      var(--bg-light-mode-transparent),
-      var(--bg-light-mode-dark-transparent));
+  --gradient-light-mode: linear-gradient(
+    0deg,
+    var(--bg-light-mode),
+    var(--bg-light-mode-dark)
+  );
+  --gradient-light-mode-transparent: linear-gradient(
+    0deg,
+    var(--bg-light-mode-transparent),
+    var(--bg-light-mode-dark-transparent)
+  );
   --highlight-light-mode: hsl(0, 0%, 98%);
 
   /* Font Families */
@@ -435,7 +441,6 @@ li img,
 }
 
 @media (hover: hover) and (pointer: fine) {
-
   /* Hover animation for Contact button */
   .nav-right li:hover {
     background-color: var(--color-accent-gold-light);
@@ -492,8 +497,6 @@ li img,
   [data-theme="light"] .nav-right a {
     color: white;
   }
-
-
 
   [data-theme="light"] .nav-right .theme-toggle {
     color: white;
@@ -654,6 +657,256 @@ footer {
 }
 
 /* ===================================
+   RESPONSIVE STYLES - HEADER & FOOTER
+   =================================== */
+
+/* Tablet size */
+@media (min-width: 820px) and (max-width: 1280px) {
+  /* Reduce navigation padding on tablets */
+  .navbar {
+    padding: 25px 0;
+  }
+
+  /* Reduce gap between navigation items */
+  .nav-left,
+  .nav-right {
+    gap: 40px;
+  }
+
+  .nav-right {
+    gap: 14px;
+  }
+
+  /* Reduce left margin for navigation */
+  .nav-left {
+    left: 20px;
+  }
+
+  /* Reduce right margin for contact button */
+  .nav-right {
+    right: 20px;
+  }
+
+  /* Tablet footer adjustments */
+  footer {
+    padding: 25px 5%;
+    margin-top: 0;
+    gap: 15px;
+  }
+
+  /* Reduce gap between footer sections */
+  .footer-content {
+    gap: 20px;
+  }
+
+  /* Reduce footer heading size on tablets */
+  .footer-left h3 {
+    font-size: 20px;
+    margin: 0 0 8px 0;
+  }
+
+  /* Reduce social link font size on tablets */
+  .footer-social a {
+    font-size: 14px;
+  }
+}
+
+/* Mobile size */
+@media (max-width: 1000px) {
+  .navbar {
+    min-height: 78px;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 12px;
+    justify-content: initial;
+  }
+
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 3;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .menu-toggle span:not(.sr-only) {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav-left {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    width: min(280px, 85vw);
+    padding: 10px;
+    background: var(--bg-light);
+    background: var(--gradient-transparent);
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 10px 0;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .nav-left.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-left li,
+  .nav-left li:hover {
+    width: 100%;
+    transform: none;
+  }
+
+  .nav-left a {
+    width: 100%;
+    padding: 13px 12px;
+    font-size: var(--font-size-md);
+    border-radius: 6px;
+  }
+
+  .nav-left a:hover,
+  .nav-left li.active a {
+    background: var(--bg-light);
+  }
+
+  .nav-center {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 2px;
+  }
+
+  .nav-center img {
+    width: 56px;
+    height: auto;
+    margin-bottom: 0;
+    object-fit: contain;
+    border-radius: 50%;
+  }
+
+  .nav-center h1 {
+    font-size: var(--font-size-base);
+    white-space: nowrap;
+  }
+
+  .nav-right {
+    position: static;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-right li {
+    padding: 0;
+    background: transparent;
+  }
+
+  .nav-right li:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .nav-right a {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    font-size: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-right a:hover {
+    transform: scale(1.1);
+  }
+
+  .nav-right a img {
+    width: 22px;
+    height: 22px;
+    display: block;
+    margin: 0;
+    filter: invert(1);
+  }
+
+  .contact-icon {
+    width: 28px;
+    height: 28px;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    stroke: var(--text);
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  [data-theme="light"] .nav-right a img {
+    filter: none;
+  }
+
+  /* Aligns footer items vertically */
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 25px;
+  }
+}
+
+/* ===================================
    INDEX PAGE
    =================================== */
 
@@ -757,6 +1010,7 @@ footer {
 
 .Verktyg {
   font-family: var(--font-body) !important;
+  font-size: var(--font-size-md);
   color: var(--text-xtra-muted);
   padding: var(--gap-s);
   border: var(--text-xtra-muted) 1px solid;
@@ -881,7 +1135,6 @@ footer {
 
 /* Floating animation for Projects image */
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -899,6 +1152,285 @@ footer {
 }
 
 /* ===================================
+   RESPONSIVE STYLES - INDEX PAGE
+   =================================== */
+@media (min-width: 820px) and (max-width: 1000px) {
+  .item2 p {
+    font-size: var(--font-size-base);
+  }
+
+  .Skills {
+    gap: var(--gap-m);
+  }
+
+  .Skills h3 {
+    font-size: var(--font-size-md);
+  }
+}
+
+/* Tablet size */
+@media (min-width: 820px) and (max-width: 1280px) {
+  /* Adjust page padding and remove fixed height */
+  .index-page {
+    min-height: auto;
+    padding: 30px 5%;
+  }
+
+  /* Make container responsive with auto row heights */
+  .container {
+    width: 100%;
+    max-width: 1100px;
+    gap: 12px;
+    margin: 0 auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .Verktyg {
+    font-size: var(--font-size-md);
+  }
+  /* Ensure child divs fill container width */
+  .container > div {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Enable text wrapping for long words */
+  .container div section {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Limit hero image height */
+  .item1 img {
+    max-height: 350px;
+    object-fit: contain;
+    padding-bottom: 10px;
+  }
+
+  /* Adjust spacing for Skills and Experiences sections */
+  .item2 {
+    justify-content: space-between;
+  }
+
+  /* Reduce padding and set minimum height for item2 sections */
+  .item2 section {
+    padding: 15px;
+    min-height: 300px;
+    flex: 1;
+  }
+
+  /* Reduce font sizes in item2 */
+  .item2 h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .item2 h2 {
+    font-size: var(--font-size-md);
+  }
+
+  /* Reduce intro section padding */
+  .intro {
+    padding: 15px;
+  }
+
+  /* Maintain two-column grid for item3 */
+  .item3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Reduce intro heading sizes */
+  .intro h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .intro h3 {
+    font-size: var(--font-size-md);
+  }
+
+  /* Limit Education heading width and wrap text */
+  .Education h1 {
+    text-align: center;
+    max-width: 120px;
+    word-wrap: break-word;
+    font-size: 28px;
+  }
+
+  /* Center and decrease font size for Years sections */
+  .Years {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .Years h1 {
+    font-size: 28px;
+  }
+
+  .Education p,
+  .Years p {
+    font-size: 14px;
+  }
+
+  /* Add padding to Projects and Gallery sections */
+  .Projects,
+  .Gallery {
+    padding: 15px 0 0 0;
+    overflow: hidden;
+  }
+
+  /* Remove top margin from Projects and Gallery headings */
+  .Projects h1,
+  .Gallery h1 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+
+  /* Adjust spacing for "see all" links */
+  .Projects h3,
+  .Gallery h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  /* Make Projects and Gallery images extend beyond padding */
+  .Projects img {
+    position: relative;
+    width: calc(100% + 30px);
+  }
+}
+
+/* Mobile size */
+@media (max-width: 819px) {
+  /* Reduce padding for mobile devices */
+  .index-page {
+    padding: 20px 5%;
+  }
+
+  /* Switch to vertical layout on mobile */
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* Adjust hero image padding on mobile */
+  .item1 img {
+    width: 100%;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  /* Keep Skills and Experiences side by side on mobile */
+  .item2 {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Adjust item2 section layout for mobile */
+  .item2 section {
+    display: flex;
+    flex-direction: column;
+    padding: var(--gap-l);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  /* Reduce headings and body text sizes */
+  .item2 h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .item2 h2 {
+    font-size: var(--font-size-sm);
+  }
+
+  .item2 p {
+    font-size: var(--font-size-md);
+  }
+
+  .Skills {
+    gap: var(--gap-m);
+  }
+
+  /* Ensure rating images scale properly on mobile */
+  .Skills h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  .item3 section {
+    padding: var(--gap-l);
+  }
+
+  /* Center Education and Years content */
+  .Education,
+  .Years {
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Center and resize Education/Years headings */
+  .Education h1,
+  .Years h1 {
+    text-align: center;
+    width: 100%;
+    font-size: var(--font-size-4xl);
+  }
+
+  /* Center and resize Education/Years body text */
+  .Education p,
+  .Years p {
+    font-size: var(--font-size-base);
+    text-align: center;
+  }
+
+  /* Add padding to Projects and Gallery sections */
+  .Projects,
+  .Gallery {
+    padding-top: 15px;
+  }
+
+  /* Reduce heading sizes for Projects and Gallery sections */
+  .Projects h1,
+  .Gallery h1 {
+    font-size: var(--font-size-4xl);
+    margin-top: 0;
+    margin-bottom: 5px;
+  }
+
+  /* Adjust "see all" link spacing */
+  .Projects h3,
+  .Gallery h3 {
+    font-size: var(--font-size-md);
+    margin-bottom: 10px;
+  }
+
+  /* Make images extend beyond padding */
+  .Projects img,
+  .Gallery img {
+    position: relative;
+    width: calc(100% + 30px);
+  }
+
+  /* Constrain carousel height on mobile */
+  .carousel-container {
+    height: 250px;
+  }
+
+  .carousel-slide {
+    height: auto;
+  }
+
+  .carousel-slide img {
+    height: 250px;
+    width: auto;
+    object-fit: contain;
+  }
+}
+
+/* ===================================
+
    PROJECTS PAGE
    =================================== */
 
@@ -1003,6 +1535,117 @@ footer {
 }
 
 /* ===================================
+   RESPONSIVE STYLES - PROJECTS PAGE
+   =================================== */
+
+/* Tablet size */
+@media (min-width: 820px) and (max-width: 1280px) {
+  /* Adjust projects page spacing */
+  .projects-page {
+    padding: 30px 5%;
+    gap: 30px;
+  }
+
+  /* Adjust project card width */
+  .project-item {
+    width: 100%;
+  }
+
+  /* Reduce project title size */
+  .project-content h1 {
+    font-size: 26px;
+  }
+
+  /* Reduce project content heading and body text sizes */
+  .project-content h3 {
+    font-size: var(--font-size-md);
+  }
+
+  .project-content h4 {
+    font-size: var(--font-size-md);
+  }
+
+  .project-content p {
+    font-size: var(--font-size-base);
+  }
+
+  /* Reduce Projects page title */
+  .Project-Title h1 {
+    font-size: var(--font-size-8xl);
+    padding: 15px;
+  }
+}
+
+/* Mobile size */
+@media (max-width: 819px) {
+  /* Reduce projects page spacing */
+  .projects-page {
+    padding: 20px 5%;
+    gap: 20px;
+  }
+
+  /* Stack project cards vertically */
+  .project-item {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+  }
+
+  .project-image-wrapper {
+    flex: 0 0 50%;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0;
+  }
+
+  /* Adjust project image border radius for vertical layout */
+  .project-item img {
+    flex: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Make project content full width */
+  .project-item .project-content {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    overflow: hidden;
+  }
+
+  /* Reduce project content heading and body text sizes */
+  .project-content h1 {
+    font-size: var(--font-size-3xl);
+  }
+
+  .project-content h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .project-content h3 {
+    font-size: var(--font-size-md);
+    margin-top: 15px;
+  }
+
+  .project-content h4 {
+    font-size: var(--font-size-base);
+    margin-bottom: 20px;
+  }
+
+  .project-content p {
+    font-size: var(--font-size-base);
+  }
+
+  .Project-Title h1 {
+    font-size: var(--font-size-7xl);
+    padding: 10px;
+  }
+}
+
+/* ===================================
+
    DESIGNMANIFEST PAGE
    =================================== */
 
@@ -1073,6 +1716,46 @@ footer {
 }
 
 /* ===================================
+   RESPONSIVE STYLES - DESIGNMANIFEST PAGE
+   =================================== */
+
+/* Tablet size */
+@media (min-width: 820px) and (max-width: 1280px) {
+  /* Adjust designmanifest page padding */
+  .designmanifest-page {
+    padding: 30px 5%;
+  }
+
+  /* Make designmanifest container responsive  */
+  .designmanifest-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Reduce designmanifest page title size */
+  .designmanifest-page .Project-Title h1 {
+    font-size: var(--font-size-8xl);
+    padding: 15px;
+  }
+}
+
+/* Mobile size */
+@media (max-width: 819px) {
+  /* Reduce designmanifest page padding */
+  .designmanifest-page {
+    padding: 20px 5%;
+  }
+
+  /* Reduce designmanifest title size */
+  .designmanifest-page .Project-Title h1 {
+    font-size: var(--font-size-7xl);
+    padding: 10px;
+  }
+}
+
+/* ===================================
+
    GALLERY PAGE
    =================================== */
 
@@ -1102,7 +1785,10 @@ footer {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease, opacity 420ms ease;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 420ms ease,
+    opacity 420ms ease;
 }
 
 .gallery-grid.is-expanded .gallery-item:not(.is-active) {
@@ -1191,7 +1877,6 @@ footer {
 }
 
 @media (hover: hover) and (pointer: fine) {
-
   /* Scale up and add shadow on hover for gallery items */
   .gallery-item:hover {
     transform: scale(1.03);
@@ -1223,7 +1908,7 @@ footer {
   background: rgba(15, 17, 22, 0.7);
 }
 
-.gallery-item.is-expanded>div {
+.gallery-item.is-expanded > div {
   width: 100%;
 }
 
@@ -1245,7 +1930,10 @@ footer {
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 220ms ease, transform 200ms ease, background 200ms ease;
+  transition:
+    opacity 220ms ease,
+    transform 200ms ease,
+    background 200ms ease;
   z-index: 4;
 }
 
@@ -1256,6 +1944,78 @@ footer {
 }
 
 /* ===================================
+   RESPONSIVE STYLES - GALLERY PAGE
+   =================================== */
+
+/* Tablet size */
+@media (min-width: 820px) and (max-width: 1280px) {
+  /* Adjust gallery page padding */
+  .gallery-page {
+    padding: 30px 5%;
+  }
+
+  /* Make gallery container responsive  */
+  .gallery-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Switch to two-column grid */
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  /* Reduce gallery page title, headings and body text sizes */
+  .gallery-page .Project-Title h1 {
+    font-size: var(--font-size-8xl);
+    padding: 15px;
+  }
+
+  .gallery-item h3 {
+    font-size: var(--font-size-md);
+  }
+
+  .gallery-item p {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Mobile size */
+@media (max-width: 819px) {
+  /* Reduce gallery page padding */
+  .gallery-page {
+    padding: 20px 5%;
+  }
+
+  /* Switch to two-column layout */
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* Reduce gallery title, headings and body text sizes */
+  .gallery-page .Project-Title h1 {
+    font-size: var(--font-size-7xl);
+    padding: 10px;
+  }
+
+  .gallery-item h3 {
+    font-size: var(--font-size-base);
+  }
+
+  .gallery-item h4 {
+    font-size: var(--font-size-base);
+  }
+
+  .gallery-item p {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ===================================
+
    CONTACT PAGE
    =================================== */
 
@@ -1495,772 +2255,11 @@ footer {
 }
 
 /* ===================================
-   RESPONSIVE STYLES - HEADER & FOOTER
-   =================================== */
-
-/* Tablet size */
-@media (min-width: 820px) and (max-width: 1280px) {
-
-  /* Reduce navigation padding on tablets */
-  .navbar {
-    padding: 25px 0;
-  }
-
-  /* Reduce gap between navigation items */
-  .nav-left,
-  .nav-right {
-    gap: 40px;
-  }
-
-  .nav-right {
-    gap: 14px;
-  }
-
-  /* Reduce left margin for navigation */
-  .nav-left {
-    left: 20px;
-  }
-
-  /* Reduce right margin for contact button */
-  .nav-right {
-    right: 20px;
-  }
-
-
-
-  /* Tablet footer adjustments */
-  footer {
-    padding: 25px 5%;
-    margin-top: 0;
-    gap: 15px;
-  }
-
-  /* Reduce gap between footer sections */
-  .footer-content {
-    gap: 20px;
-  }
-
-  /* Reduce footer heading size on tablets */
-  .footer-left h3 {
-    font-size: 20px;
-    margin: 0 0 8px 0;
-  }
-
-  /* Reduce social link font size on tablets */
-  .footer-social a {
-    font-size: 14px;
-  }
-}
-
-/* Mobile size */
-@media (max-width: 1000px) {
-
-  .navbar {
-    min-height: 78px;
-    padding: 10px 16px;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: 12px;
-    justify-content: initial;
-  }
-
-  .menu-toggle {
-    display: flex;
-    position: relative;
-    z-index: 3;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 44px;
-    height: 44px;
-    padding: 10px;
-    color: var(--text);
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-  }
-
-  .menu-toggle span:not(.sr-only) {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: currentColor;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
-    opacity: 0;
-  }
-
-  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-  }
-
-  .nav-left {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 4;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    width: min(280px, 85vw);
-    padding: 10px;
-    background: var(--bg-light);
-    background: var(--gradient-transparent);
-    border: 1px solid var(--border);
-    border-top: 0;
-    border-radius: 0 0 10px 0;
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(12px);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-  }
-
-  .nav-left.is-open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .nav-left li,
-  .nav-left li:hover {
-    width: 100%;
-    transform: none;
-  }
-
-  .nav-left a {
-    width: 100%;
-    padding: 13px 12px;
-    font-size: var(--font-size-md);
-    border-radius: 6px;
-  }
-
-  .nav-left a:hover,
-  .nav-left li.active a {
-    background: var(--bg-light);
-  }
-
-  .nav-center {
-    grid-column: 2;
-    grid-row: 1;
-    gap: 2px;
-  }
-
-  .nav-center img {
-    width: 56px;
-    height: auto;
-    margin-bottom: 0;
-    object-fit: contain;
-    border-radius: 50%;
-  }
-
-  .nav-center h1 {
-    font-size: var(--font-size-base);
-    white-space: nowrap;
-  }
-
-  .nav-right {
-    position: static;
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .nav-right li {
-    padding: 0;
-    background: transparent;
-  }
-
-  .nav-right li:hover {
-    background: transparent;
-    box-shadow: none;
-    transform: none;
-  }
-
-  .nav-right a {
-    width: 40px;
-    height: 40px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 5px;
-    font-size: 0;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    transition: transform 0.3s ease;
-  }
-
-  .nav-right a:hover {
-    transform: scale(1.1);
-  }
-
-  .nav-right a img {
-    width: 22px;
-    height: 22px;
-    display: block;
-    margin: 0;
-    filter: invert(1);
-  }
-
-  .contact-icon {
-    width: 28px;
-    height: 28px;
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    stroke: var(--text);
-  }
-
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-  }
-
-  [data-theme="light"] .nav-right a img {
-    filter: none;
-  }
-
-  /* Aligns footer items vertically */
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 25px;
-  }
-}
-
-/* ===================================
-   RESPONSIVE STYLES - INDEX PAGE
-   =================================== */
-@media (min-width: 820px) and (max-width: 1000px) {
-  .item2 p {
-    font-size: var(--font-size-base);
-  }
-
-  .Skills {
-    gap: var(--gap-m);
-  }
-
-  .Skills h3 {
-    font-size: var(--font-size-lg);
-  }
-}
-
-/* Tablet size */
-@media (min-width: 820px) and (max-width: 1280px) {
-
-  /* Adjust page padding and remove fixed height */
-  .index-page {
-    min-height: auto;
-    padding: 30px 5%;
-  }
-
-  /* Make container responsive with auto row heights */
-  .container {
-    width: 100%;
-    max-width: 1100px;
-    gap: 12px;
-    margin: 0 auto;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  /* Ensure child divs fill container width */
-  .container>div {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* Enable text wrapping for long words */
-  .container div section {
-    word-break: break-word;
-    overflow-wrap: break-word;
-  }
-
-  /* Limit hero image height */
-  .item1 img {
-    max-height: 350px;
-    object-fit: contain;
-    padding-bottom: 10px;
-  }
-
-  /* Adjust spacing for Skills and Experiences sections */
-  .item2 {
-    justify-content: space-between;
-  }
-
-  /* Reduce padding and set minimum height for item2 sections */
-  .item2 section {
-    padding: 15px;
-    min-height: 300px;
-    flex: 1;
-  }
-
-  /* Reduce font sizes in item2 */
-  .item2 h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  .item2 h2 {
-    font-size: var(--font-size-md);
-  }
-
-  /* Reduce intro section padding */
-  .intro {
-    padding: 15px;
-  }
-
-  /* Maintain two-column grid for item3 */
-  .item3 {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  /* Reduce intro heading sizes */
-  .intro h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  .intro h3 {
-    font-size: var(--font-size-md);
-  }
-
-  /* Limit Education heading width and wrap text */
-  .Education h1 {
-    text-align: center;
-    max-width: 120px;
-    word-wrap: break-word;
-    font-size: 28px;
-  }
-
-  /* Center and decrease font size for Years sections */
-  .Years {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .Years h1 {
-    font-size: 28px;
-  }
-
-  .Education p,
-  .Years p {
-    font-size: 14px;
-  }
-
-  /* Add padding to Projects and Gallery sections */
-  .Projects,
-  .Gallery {
-    padding: 15px 0 0 0;
-    overflow: hidden;
-  }
-
-  /* Remove top margin from Projects and Gallery headings */
-  .Projects h1,
-  .Gallery h1 {
-    font-size: 28px;
-    margin-top: 0;
-    margin-bottom: 5px;
-  }
-
-  /* Adjust spacing for "see all" links */
-  .Projects h3,
-  .Gallery h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
-
-  /* Make Projects and Gallery images extend beyond padding */
-  .Projects img {
-    position: relative;
-    width: calc(100% + 30px);
-  }
-}
-
-/* Mobile size */
-@media (max-width: 819px) {
-
-  /* Reduce padding for mobile devices */
-  .index-page {
-    padding: 20px 5%;
-  }
-
-  /* Switch to vertical layout on mobile */
-  .container {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  /* Adjust hero image padding on mobile */
-  .item1 img {
-    width: 100%;
-    height: auto;
-    padding-top: 10px;
-    padding-bottom: 10px;
-  }
-
-  /* Keep Skills and Experiences side by side on mobile */
-  .item2 {
-    display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  /* Adjust item2 section layout for mobile */
-  .item2 section {
-    display: flex;
-    flex-direction: column;
-    padding: var(--gap-l);
-    overflow: hidden;
-    height: 100%;
-  }
-
-  /* Reduce headings and body text sizes */
-  .item2 h1 {
-    font-size: var(--font-size-2xl);
-  }
-
-  .item2 h2 {
-    font-size: var(--font-size-sm);
-  }
-
-  .item2 p {
-    font-size: var(--font-size-md);
-  }
-
-  .Skills {
-    gap: var(--gap-m);
-  }
-
-  /* Ensure rating images scale properly on mobile */
-  .Skills h3 {
-    font-size: var(--font-size-lg);
-  }
-
-  .item3 section {
-    padding: var(--gap-l);
-  }
-
-  /* Center Education and Years content */
-  .Education,
-  .Years {
-    align-items: center;
-    padding: 20px;
-  }
-
-  /* Center and resize Education/Years headings */
-  .Education h1,
-  .Years h1 {
-    text-align: center;
-    width: 100%;
-    font-size: var(--font-size-4xl);
-  }
-
-  /* Center and resize Education/Years body text */
-  .Education p,
-  .Years p {
-    font-size: var(--font-size-base);
-    text-align: center;
-  }
-
-  /* Add padding to Projects and Gallery sections */
-  .Projects,
-  .Gallery {
-    padding-top: 15px;
-  }
-
-  /* Reduce heading sizes for Projects and Gallery sections */
-  .Projects h1,
-  .Gallery h1 {
-    font-size: var(--font-size-4xl);
-    margin-top: 0;
-    margin-bottom: 5px;
-  }
-
-  /* Adjust "see all" link spacing */
-  .Projects h3,
-  .Gallery h3 {
-    font-size: var(--font-size-md);
-    margin-bottom: 10px;
-  }
-
-  /* Make images extend beyond padding */
-  .Projects img,
-  .Gallery img {
-    position: relative;
-    width: calc(100% + 30px);
-  }
-
-  /* Constrain carousel height on mobile */
-  .carousel-container {
-    height: 250px;
-  }
-
-  .carousel-slide {
-    height: auto;
-  }
-
-  .carousel-slide img {
-    height: 250px;
-    width: auto;
-    object-fit: contain;
-  }
-}
-
-/* ===================================
-   RESPONSIVE STYLES - PROJECTS PAGE
-   =================================== */
-
-/* Tablet size */
-@media (min-width: 820px) and (max-width: 1280px) {
-
-  /* Adjust projects page spacing */
-  .projects-page {
-    padding: 30px 5%;
-    gap: 30px;
-  }
-
-  /* Adjust project card width */
-  .project-item {
-    width: 100%;
-  }
-
-  /* Reduce project title size */
-  .project-content h1 {
-    font-size: 26px;
-  }
-
-  /* Reduce project content heading and body text sizes */
-  .project-content h3 {
-    font-size: var(--font-size-md);
-  }
-
-  .project-content h4 {
-    font-size: var(--font-size-md);
-  }
-
-  .project-content p {
-    font-size: var(--font-size-base);
-  }
-
-  /* Reduce Projects page title */
-  .Project-Title h1 {
-    font-size: var(--font-size-8xl);
-    padding: 15px;
-  }
-}
-
-/* Mobile size */
-@media (max-width: 819px) {
-
-  /* Reduce projects page spacing */
-  .projects-page {
-    padding: 20px 5%;
-    gap: 20px;
-  }
-
-  /* Stack project cards vertically */
-  .project-item {
-    flex-direction: column;
-    align-items: stretch;
-    height: auto;
-  }
-
-  .project-image-wrapper {
-    flex: 0 0 50%;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 10px 10px 0 0;
-  }
-
-  /* Adjust project image border radius for vertical layout */
-  .project-item img {
-    flex: none;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Make project content full width */
-  .project-item .project-content {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 15px;
-    overflow: hidden;
-  }
-
-  /* Reduce project content heading and body text sizes */
-  .project-content h1 {
-    font-size: var(--font-size-3xl);
-  }
-
-  .project-content h3 {
-    font-size: var(--font-size-md);
-    margin-top: 15px;
-  }
-
-  .project-content h4 {
-    font-size: var(--font-size-base);
-    margin-bottom: 20px;
-  }
-
-  .project-content p {
-    font-size: var(--font-size-base);
-  }
-
-  .Project-Title h1 {
-    font-size: var(--font-size-7xl);
-    padding: 10px;
-  }
-}
-
-/* ===================================
-   RESPONSIVE STYLES - GALLERY PAGE
-   =================================== */
-
-/* Tablet size */
-@media (min-width: 820px) and (max-width: 1280px) {
-
-  /* Adjust gallery page padding */
-  .gallery-page {
-    padding: 30px 5%;
-  }
-
-  /* Make gallery container responsive  */
-  .gallery-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  /* Switch to two-column grid */
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
-
-  /* Reduce gallery page title, headings and body text sizes */
-  .gallery-page .Project-Title h1 {
-    font-size: var(--font-size-8xl);
-    padding: 15px;
-  }
-
-  .gallery-item h3 {
-    font-size: var(--font-size-md);
-  }
-
-  .gallery-item p {
-    font-size: var(--font-size-base);
-  }
-}
-
-/* Mobile size */
-@media (max-width: 819px) {
-
-  .gallery-item {
-    cursor: default;
-  }
-
-  .gallery-item img {
-    pointer-events: none;
-  }
-
-  .gallery-item.is-expanded {
-    grid-column: auto;
-  }
-
-  .gallery-close {
-    display: none !important;
-  }
-
-  /* Reduce gallery page padding */
-  .gallery-page {
-    padding: 20px 5%;
-  }
-
-  /* Switch to single column layout */
-  .gallery-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  /* Reduce gallery title, headings and body text sizes */
-  .gallery-page .Project-Title h1 {
-    font-size: var(--font-size-7xl);
-    padding: 10px;
-  }
-
-  .gallery-item h3 {
-    font-size: var(--font-size-md);
-  }
-
-  .gallery-item p {
-    font-size: var(--font-size-base);
-  }
-}
-
-/* ===================================
-   RESPONSIVE STYLES - DESIGNMANIFEST PAGE
-   =================================== */
-
-/* Tablet size */
-@media (min-width: 820px) and (max-width: 1280px) {
-
-  /* Adjust designmanifest page padding */
-  .designmanifest-page {
-    padding: 30px 5%;
-  }
-
-  /* Make designmanifest container responsive  */
-  .designmanifest-container {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
-  }
-
-  /* Reduce designmanifest page title size */
-  .designmanifest-page .Project-Title h1 {
-    font-size: var(--font-size-8xl);
-    padding: 15px;
-  }
-}
-
-/* Mobile size */
-@media (max-width: 819px) {
-
-  /* Reduce designmanifest page padding */
-  .designmanifest-page {
-    padding: 20px 5%;
-  }
-
-  /* Reduce designmanifest title size */
-  .designmanifest-page .Project-Title h1 {
-    font-size: var(--font-size-7xl);
-    padding: 10px;
-  }
-}
-
-/* ===================================
    RESPONSIVE STYLES - CONTACT PAGE
    =================================== */
 
 /* Tablet size */
 @media (min-width: 820px) and (max-width: 1280px) {
-
   /* Adjust contact container padding */
   .contact-container {
     padding: 30px 5%;
@@ -2281,7 +2280,6 @@ footer {
 
 /* Mobile size */
 @media (max-width: 819px) {
-
   /* Adjust contact container padding */
   .contact-container {
     padding: 20px 5%;
@@ -2317,6 +2315,7 @@ footer {
 }
 
 /* ===================================
+
    HANDPAINTED DISCS PROJECT PAGE
    =================================== */
 
@@ -2328,7 +2327,7 @@ footer {
   padding-bottom: 40px;
 }
 
-.handpainted-page>.breadcrumbs {
+.handpainted-page > .breadcrumbs {
   width: 1200px;
   max-width: 100%;
   margin: 0 0 24px;
@@ -2375,7 +2374,6 @@ footer {
 .handpainted-posters-grid img {
   display: block;
   width: 100%;
-  max-height: 60vh;
   object-fit: contain;
   box-shadow: 5px 7px 8px rgb(0 0 0 / 25%);
 }
@@ -2394,7 +2392,7 @@ footer {
 }
 
 .handpainted-brief h2,
-.handpainted-process>h2 {
+.handpainted-process > h2 {
   position: relative;
   width: fit-content;
   font-family: var(--font-heading);
@@ -2407,7 +2405,7 @@ footer {
 }
 
 .handpainted-brief h2::after,
-.handpainted-process>h2::after {
+.handpainted-process > h2::after {
   content: "";
   position: absolute;
   width: 165px;
@@ -2449,13 +2447,13 @@ footer {
   padding: 5% 8% 4%;
 }
 
-.handpainted-process>h2 {
+.handpainted-process > h2 {
   margin: 0 auto 28px;
   text-align: center;
   color: #303b2b;
 }
 
-.handpainted-process>h2::after {
+.handpainted-process > h2::after {
   left: 50%;
   transform: translateX(-50%);
   background: #303b2b;
@@ -2503,7 +2501,6 @@ footer {
 }
 
 @media (max-width: 1100px) {
-
   .handpainted-brief,
   .handpainted-process {
     aspect-ratio: auto;
@@ -2550,7 +2547,7 @@ footer {
     padding: 10px;
   }
 
-  .handpainted-page>.breadcrumbs {
+  .handpainted-page > .breadcrumbs {
     margin-bottom: 20px;
     font-size: var(--font-size-md);
   }
@@ -2584,12 +2581,12 @@ footer {
   }
 
   .handpainted-brief h2,
-  .handpainted-process>h2 {
+  .handpainted-process > h2 {
     font-size: 2rem;
   }
 
   .handpainted-brief h2::after,
-  .handpainted-process>h2::after {
+  .handpainted-process > h2::after {
     width: 130px;
   }
 
@@ -2605,7 +2602,7 @@ footer {
     padding: 36px 6%;
   }
 
-  .handpainted-process>h2 {
+  .handpainted-process > h2 {
     margin-bottom: 32px;
   }
 
@@ -2646,7 +2643,7 @@ footer {
   padding: 40px 10%;
 }
 
-.project-1177-page>.breadcrumbs {
+.project-1177-page > .breadcrumbs {
   width: 1200px;
   max-width: 100%;
   margin-bottom: 20px;
@@ -2679,7 +2676,7 @@ footer {
   background: #fff;
 }
 
-.project-1177-intro>h2 {
+.project-1177-intro > h2 {
   margin-bottom: clamp(24px, 4vw, 48px);
   color: #426789;
   font-size: clamp(1.4rem, 2.4vw, 2.25rem);
@@ -2716,7 +2713,7 @@ footer {
   line-height: 1.5;
 }
 
-.project-1177-copy p+p {
+.project-1177-copy p + p {
   margin-top: 12px;
 }
 
@@ -2764,7 +2761,7 @@ footer {
 }
 
 .project-1177-problem-copy h2,
-.project-1177-solution-copy>h2 {
+.project-1177-solution-copy > h2 {
   margin-bottom: 20px;
   font-size: clamp(1.6rem, 2.5vw, 2.4rem);
 }
@@ -2818,7 +2815,7 @@ footer {
   line-height: 1;
 }
 
-.project-1177-problem-copy>p {
+.project-1177-problem-copy > p {
   margin-top: 22px;
   color: #fff;
   font-size: clamp(1rem, 1.4vw, 1.3rem);
@@ -2835,11 +2832,11 @@ footer {
   background: #fff;
 }
 
-.project-1177-solution-copy>h2 {
+.project-1177-solution-copy > h2 {
   color: #426789;
 }
 
-.project-1177-solution-copy article+article {
+.project-1177-solution-copy article + article {
   margin-top: 18px;
 }
 
@@ -2886,7 +2883,7 @@ footer {
     padding: 10px;
   }
 
-  .project-1177-page>.breadcrumbs {
+  .project-1177-page > .breadcrumbs {
     margin-bottom: 20px;
     font-size: var(--font-size-md);
   }
@@ -2900,7 +2897,7 @@ footer {
     padding: 28px 22px;
   }
 
-  .project-1177-intro>h2 {
+  .project-1177-intro > h2 {
     font-size: 1.4rem;
   }
 
@@ -2944,7 +2941,7 @@ footer {
     text-align: left;
   }
 
-  .project-1177-problem-copy>p {
+  .project-1177-problem-copy > p {
     font-size: 1rem;
   }
 
@@ -2968,7 +2965,7 @@ footer {
     padding: 28px 22px;
   }
 
-  .project-1177-solution-copy>h2 {
+  .project-1177-solution-copy > h2 {
     font-size: 1.7rem;
   }
 }
@@ -2980,7 +2977,7 @@ footer {
   padding: 40px 10%;
 }
 
-.project-rostvan-page>.breadcrumbs {
+.project-rostvan-page > .breadcrumbs {
   width: 1200px;
   max-width: 100%;
   margin-bottom: 24px;
@@ -3042,7 +3039,7 @@ footer {
   z-index: 1;
 }
 
-.rostvan-hero-content>img {
+.rostvan-hero-content > img {
   display: block;
   position: relative;
   z-index: 0;
@@ -3109,7 +3106,7 @@ footer {
   font-size: 0.9rem;
 }
 
-.rostvan-intro>img {
+.rostvan-intro > img {
   display: block;
   width: 100%;
   max-height: 560px;
@@ -3121,7 +3118,7 @@ footer {
   text-align: center;
 }
 
-.rostvan-steps>h2 {
+.rostvan-steps > h2 {
   margin-bottom: 40px;
   color: #477fa0;
   font-size: clamp(1.5rem, 2.4vw, 2.1rem);
@@ -3186,7 +3183,7 @@ footer {
   max-width: 500px;
 }
 
-.rostvan-feature>img {
+.rostvan-feature > img {
   display: block;
   width: 100%;
   max-height: 560px;
@@ -3229,15 +3226,15 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rostvan-hero-content>img,
-  .rostvan-intro>img,
-  .rostvan-feature>img {
+  .rostvan-hero-content > img,
+  .rostvan-intro > img,
+  .rostvan-feature > img {
     width: 115%;
     max-height: none;
     justify-self: center;
   }
 
-  .rostvan-feature-patient>img {
+  .rostvan-feature-patient > img {
     grid-row: 2;
   }
 
@@ -3251,7 +3248,7 @@ footer {
     padding: 20px 5%;
   }
 
-  .project-rostvan-page>.breadcrumbs {
+  .project-rostvan-page > .breadcrumbs {
     margin-bottom: 20px;
     font-size: var(--font-size-md);
   }
@@ -3297,9 +3294,9 @@ footer {
     padding: 28px 22px;
   }
 
-  .rostvan-hero-content>img,
-  .rostvan-intro>img,
-  .rostvan-feature>img {
+  .rostvan-hero-content > img,
+  .rostvan-intro > img,
+  .rostvan-feature > img {
     width: 120%;
   }
 
@@ -3307,7 +3304,7 @@ footer {
     padding: 28px 20px 44px;
   }
 
-  .rostvan-steps>h2 {
+  .rostvan-steps > h2 {
     margin-bottom: 28px;
   }
 

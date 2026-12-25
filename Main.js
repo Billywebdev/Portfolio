@@ -215,10 +215,6 @@ const galleryGrid = document.querySelector('.gallery-grid')
 const galleryItems = Array.from(document.querySelectorAll('.gallery-item'))
 const originalGalleryOrder = [...galleryItems]
 
-function isDesktopGallery () {
-  return window.innerWidth > 819
-}
-
 function syncGalleryItems () {
   galleryItems.splice(
     0,
@@ -249,8 +245,6 @@ function closeExpandedGalleryItem () {
 }
 
 function toggleExpandedGalleryItem (item) {
-  if (!isDesktopGallery()) return
-
   const isAlreadyExpanded = item.classList.contains('is-expanded')
 
   if (isAlreadyExpanded) {
@@ -260,8 +254,11 @@ function toggleExpandedGalleryItem (item) {
 
   const currentItems = Array.from(galleryGrid.children)
   const itemIndex = currentItems.indexOf(item)
-  const rowStart = Math.floor(itemIndex / 3) * 3
-  const rowEnd = rowStart + 3
+  const columnCount = getComputedStyle(galleryGrid).gridTemplateColumns
+    .split(' ')
+    .filter(Boolean).length
+  const rowStart = Math.floor(itemIndex / columnCount) * columnCount
+  const rowEnd = rowStart + columnCount
   const sameRowItems = currentItems.slice(rowStart, rowEnd)
   const reordered = [
     ...currentItems.slice(0, rowStart),
@@ -313,11 +310,6 @@ if (galleryItems.length) {
     }
   })
 
-  window.addEventListener('resize', () => {
-    if (!isDesktopGallery()) {
-      closeExpandedGalleryItem()
-    }
-  })
 }
 
 // ========== THEME TOGGLE ==========
